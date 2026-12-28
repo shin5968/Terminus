@@ -17,6 +17,17 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Select Xcode 27
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE_27=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$XCODE_27" ]; then
+            echo "Error: Xcode 27 is not installed on this runner."
+            exit 1
+          fi
+          sudo xcode-select -s "$XCODE_27/Contents/Developer"
+          xcodebuild -version
+
       - name: List available schemes
         run: xcodebuild -project Terminus.xcodeproj -list
 
